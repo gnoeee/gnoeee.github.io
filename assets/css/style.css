@@ -332,8 +332,41 @@ main {
 }
 
 .avatar-box {
+  position: relative;
   background: var(--bg-gradient-onyx);
   border-radius: 20px;
+  overflow: hidden;
+}
+
+/* animated profile photo: cheering character with twinkling sparks behind */
+
+.avatar-me {
+  position: relative;
+  transform-origin: 50% 110%;
+  animation: avatarCheer 1.8s ease-in-out infinite;
+}
+
+.avatar-sparks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: avatarSparks 1.8s ease-in-out infinite;
+}
+
+@keyframes avatarCheer {
+  0%, 100% { transform: rotate(-2deg) scale(1); }
+  25% { transform: rotate(0deg) scale(1.05); }
+  50% { transform: rotate(2deg) scale(1); }
+  75% { transform: rotate(0deg) scale(1.05); }
+}
+
+@keyframes avatarSparks {
+  0%, 50%, 100% { opacity: 0.35; transform: scale(0.94); }
+  25%, 75% { opacity: 1; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-me, .avatar-sparks { animation: none; }
 }
 
 .info-content .name {
@@ -445,6 +478,24 @@ main {
 
 
 .social-item .social-link:hover { color: var(--light-gray); }
+
+.upwork-icon { display: block; width: 1.15em; height: 1.15em; }
+
+.hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  margin: 5px 0 25px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-weight: var(--fw-500);
+  transition: var(--transition-1);
+}
+
+.hire-btn:hover { filter: brightness(1.1); }
 
 
 
@@ -939,6 +990,8 @@ main {
   margin-bottom: 10px;
 }
 
+.service-ion-icon { font-size: 40px; color: var(--orange-yellow-crayola); }
+
 .project-item { display: none; }
 
 .project-item.active {
@@ -956,7 +1009,7 @@ main {
 .project-img {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 3 / 2;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 15px;
@@ -1001,9 +1054,12 @@ main {
 .project-item-icon-box ion-icon { --ionicon-stroke-width: 50px; }
 
 .project-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
   transition: var(--transition-1);
 }
 
@@ -1247,7 +1303,6 @@ textarea.form-input::-webkit-resizer { display: none; }
    * #PORTFOLIO, BLOG 
    */
 
-  .project-img,
   .blog-banner-box { height: auto; }
 
 }
@@ -1879,4 +1934,4 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
-}
+}
